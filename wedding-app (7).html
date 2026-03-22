@@ -1,0 +1,1210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<title>The Wallflower 🌸</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+:root{--blue:#1d4ed8;--blue2:#1e3a8a;--green:#059669;--red:#ef4444;
+  --g100:#f3f4f6;--g200:#e5e7eb;--g400:#9ca3af;--g600:#4b5563;--g900:#111827;
+  --r:12px;--sh:0 1px 3px rgba(0,0,0,.1);--shm:0 4px 16px rgba(0,0,0,.12);
+  --font:'Plus Jakarta Sans',sans-serif}
+body{font-family:var(--font);background:#f1f5f9;color:var(--g900);max-width:430px;margin:0 auto;min-height:100vh;font-size:14px;overflow-x:hidden}
+
+/* ── SHARED ── */
+.fi{width:100%;padding:11px 13px;border:1.5px solid var(--g200);border-radius:10px;font-size:14px;font-family:var(--font);outline:none;color:var(--g900);background:#fff;transition:border .2s}
+.fi:focus{border-color:var(--blue)}
+select.fi{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M0 0l5 6 5-6z' fill='%239ca3af'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 12px center;padding-right:32px}
+textarea.fi{resize:none}
+.fg{margin-bottom:12px}
+.fg label{display:block;font-size:11px;font-weight:800;color:var(--g600);text-transform:uppercase;letter-spacing:.5px;margin-bottom:5px}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.btn{display:block;width:100%;padding:13px;border:none;border-radius:10px;font-size:14px;font-weight:800;font-family:var(--font);cursor:pointer;transition:opacity .15s}
+.btn:active{opacity:.85}
+.btn-blue{background:var(--blue);color:#fff}
+.btn-green{background:var(--green);color:#fff}
+.btn-red{background:var(--red);color:#fff}
+.btn-gray{background:var(--g100);color:var(--g600)}
+.btn-sm{padding:9px 16px;font-size:13px;width:auto;display:inline-block}
+.card{background:#fff;border-radius:var(--r);box-shadow:var(--sh);overflow:hidden}
+.pill{display:inline-block;padding:2px 8px;border-radius:20px;font-size:11px;font-weight:700}
+.pg{background:#dcfce7;color:#15803d}.pr{background:#fee2e2;color:#b91c1c}
+.py{background:#fef9c3;color:#a16207}.pgr{background:var(--g100);color:var(--g600)}
+.pb{background:#dbeafe;color:#1d4ed8}.ppk{background:#fce7f3;color:#9d174d}
+.pppl{background:#ede9fe;color:#6d28d9}
+.prog{background:var(--g100);border-radius:6px;height:5px;overflow:hidden;margin-top:5px}
+.prog-f{height:100%;border-radius:6px;transition:width .4s}
+.ibtn{width:30px;height:30px;border-radius:8px;border:none;cursor:pointer;font-size:13px;display:flex;align-items:center;justify-content:center;font-family:var(--font)}
+.toast{position:fixed;top:16px;left:50%;transform:translateX(-50%);background:#111827;color:#fff;padding:10px 20px;border-radius:24px;font-size:13px;font-weight:700;z-index:999;pointer-events:none;animation:tin .2s ease}
+@keyframes tin{from{opacity:0;transform:translateX(-50%) translateY(-10px)}to{opacity:1;transform:translateX(-50%) translateY(0)}}
+.empty{text-align:center;padding:30px 20px;color:var(--g400)}
+.empty i{font-size:38px;display:block;margin-bottom:8px}
+.sbar{padding:10px 16px 0}
+.sbar-inner{display:flex;align-items:center;gap:8px;background:#fff;border-radius:10px;padding:10px 13px;border:1.5px solid var(--g200)}
+.sbar-inner input{border:none;outline:none;font-size:14px;flex:1;font-family:var(--font)}
+.fab{position:fixed;bottom:82px;right:16px;width:52px;height:52px;background:var(--blue);border:none;border-radius:50%;color:#fff;font-size:26px;cursor:pointer;box-shadow:0 4px 14px rgba(29,78,216,.4);z-index:45;display:flex;align-items:center;justify-content:center}
+
+/* ── LOGIN ── */
+.lbg{min-height:100vh;background:linear-gradient(150deg,#1e3a8a,#1d4ed8 55%,#3b82f6);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:20px}
+.lcard{background:#fff;border-radius:18px;padding:20px;width:100%;max-width:390px;box-shadow:0 10px 40px rgba(0,0,0,.18)}
+.m-item{display:flex;align-items:center;gap:12px;padding:11px 13px;border:1.5px solid var(--g200);border-radius:10px;cursor:pointer;transition:all .15s;margin-bottom:7px}
+.m-item:hover,.m-item:active{border-color:var(--blue);background:#eff6ff}
+.m-av{width:38px;height:38px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:800;color:#fff;flex-shrink:0}
+.divider{display:flex;align-items:center;gap:10px;color:var(--g400);font-size:12px;margin:12px 0}
+.divider::before,.divider::after{content:'';flex:1;height:1px;background:var(--g200)}
+.pw-box{background:#eff6ff;border:1.5px solid #bfdbfe;border-radius:12px;padding:14px;margin-top:10px}
+.err-box{background:#fee2e2;color:#b91c1c;font-size:12px;font-weight:700;padding:8px 12px;border-radius:8px;margin-bottom:10px}
+
+/* ── SETUP ── */
+.setup-bg{min-height:100vh;background:linear-gradient(150deg,#1e3a8a,#1d4ed8 55%,#3b82f6);padding:16px}
+.setup-card{background:#fff;border-radius:16px;padding:18px;margin-bottom:12px;box-shadow:var(--sh)}
+.setup-card h3{font-size:15px;font-weight:800;margin-bottom:3px}
+.setup-card p{font-size:12px;color:var(--g400);margin-bottom:14px}
+.color-pick{display:flex;gap:7px;flex-wrap:wrap;margin-top:6px}
+.cp-dot{width:30px;height:30px;border-radius:50%;cursor:pointer;border:3px solid transparent;transition:border .15s}
+.cp-dot.sel{border-color:#111}
+.member-row{display:flex;align-items:center;gap:10px;padding:10px 12px;background:#f9fafb;border-radius:10px;border:1.5px solid var(--g200);margin-bottom:7px}
+.add-member-form{background:#f0fdf4;border:1.5px solid #bbf7d0;border-radius:12px;padding:14px;margin-top:10px}
+.add-member-form h4{font-size:13px;font-weight:800;color:#065f46;margin-bottom:12px}
+
+/* ── APP HEADER ── */
+.hdr{background:linear-gradient(135deg,#1e3a8a,#1d4ed8);padding:14px 16px 0;position:sticky;top:0;z-index:50}
+.hdr-row{display:flex;align-items:center;justify-content:space-between;padding-bottom:12px}
+.hdr-brand{display:flex;align-items:center;gap:9px}
+.hdr-logo{width:34px;height:34px;background:#fff;border-radius:9px;display:flex;align-items:center;justify-content:center;font-size:17px}
+.hdr-title{color:#fff;font-size:17px;font-weight:800}
+.hdr-title span{color:#93c5fd}
+.hdr-btn{background:rgba(255,255,255,.15);border:none;color:#fff;width:34px;height:34px;border-radius:9px;font-size:15px;cursor:pointer;display:flex;align-items:center;justify-content:center;position:relative}
+.nbadge{position:absolute;top:-2px;right:-2px;background:#ef4444;color:#fff;font-size:9px;font-weight:700;width:15px;height:15px;border-radius:50%;display:flex;align-items:center;justify-content:center;border:2px solid #1d4ed8}
+.uchip{background:rgba(255,255,255,.15);border:none;color:#fff;padding:6px 11px;border-radius:20px;font-size:12px;font-weight:700;cursor:pointer;display:flex;align-items:center;gap:5px;font-family:var(--font)}
+.cdwn{background:rgba(0,0,0,.12);margin:0 -16px;padding:9px 16px 13px;display:flex;align-items:center;justify-content:space-between}
+.cbox{background:rgba(255,255,255,.12);border-radius:7px;padding:4px 8px;text-align:center;min-width:36px}
+.cnum{color:#fbbf24;font-size:18px;font-weight:800;line-height:1}
+.clbl{color:rgba(255,255,255,.6);font-size:9px;font-weight:700;text-transform:uppercase}
+
+/* ── TABS ── */
+.tabs{display:flex;background:#fff;border-bottom:1px solid var(--g200);overflow-x:auto;scrollbar-width:none;position:sticky;top:0;z-index:40;box-shadow:0 2px 6px rgba(0,0,0,.05)}
+.tabs::-webkit-scrollbar{display:none}
+.tab{flex:1;min-width:55px;padding:10px 4px;border:none;background:none;font-family:var(--font);font-size:10px;font-weight:700;color:var(--g400);cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px;position:relative;white-space:nowrap}
+.tab.on{color:var(--blue)}
+.tab.on::after{content:'';position:absolute;bottom:0;left:15%;right:15%;height:3px;background:var(--blue);border-radius:2px 2px 0 0}
+.tab-ic{font-size:17px}
+
+/* ── PAGE ── */
+.page{padding-bottom:88px;animation:fu .2s ease}
+@keyframes fu{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:translateY(0)}}
+.sec{padding:13px 16px 0}
+.sec-hd{display:flex;align-items:center;justify-content:space-between;margin-bottom:9px}
+.sec-title{font-size:15px;font-weight:800}
+.sec-btn{font-size:13px;color:var(--blue);font-weight:700;cursor:pointer;background:none;border:none;font-family:var(--font)}
+
+/* ── ROW ITEMS ── */
+.row-item{display:flex;align-items:center;gap:11px;padding:12px 15px;border-bottom:1px solid var(--g100);cursor:pointer}
+.row-item:last-child{border-bottom:none}
+.row-item:active{background:#f9fafb}
+.ri-ic{width:40px;height:40px;border-radius:11px;display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0}
+.ri-body{flex:1;min-width:0}
+.ri-title{font-size:14px;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ri-sub{font-size:11px;color:var(--g400);margin-top:2px}
+.ri-right{display:flex;flex-direction:column;align-items:flex-end;gap:3px;flex-shrink:0}
+
+/* ── SWIPE ── */
+.sw-wrap{position:relative;overflow:hidden;border-bottom:1px solid var(--g100)}
+.sw-wrap:last-child{border-bottom:none}
+.sw-inner{background:#fff;transition:transform .18s}
+.sw-acts{position:absolute;right:0;top:0;bottom:0;display:flex}
+.sw-btn{width:66px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;border:none;cursor:pointer;font-size:17px;color:#fff}
+.sw-edit{background:#3b82f6}.sw-del{background:#ef4444}
+.sw-lbl{font-size:9px;font-weight:700}
+
+/* ── TASKS ── */
+.task-row{display:flex;align-items:flex-start;gap:10px;padding:11px 15px;border-bottom:1px solid var(--g100)}
+.task-row:last-child{border-bottom:none}
+.tcb{width:21px;height:21px;border-radius:6px;border:2px solid var(--g200);cursor:pointer;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:1px;font-size:11px;transition:all .15s}
+.tcb.done{background:#059669;border-color:#059669;color:#fff}
+.task-body{flex:1;min-width:0}
+.task-text{font-size:13px;font-weight:500;line-height:1.4}
+.task-text.done{text-decoration:line-through;color:var(--g400)}
+.task-meta{font-size:11px;color:var(--g400);margin-top:2px;display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.pdot{width:6px;height:6px;border-radius:50%;flex-shrink:0}
+.task-acts{display:flex;gap:4px;flex-shrink:0}
+
+/* ── MEMBER CHIPS ── */
+.mscroll{display:flex;gap:9px;overflow-x:auto;padding:0 16px 10px;scrollbar-width:none}
+.mscroll::-webkit-scrollbar{display:none}
+.mchip{display:flex;flex-direction:column;align-items:center;gap:4px;cursor:pointer;flex-shrink:0}
+.mav{width:48px;height:48px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:16px;font-weight:800;color:#fff;border:3px solid transparent;transition:all .2s}
+.mchip.on .mav{border-color:var(--blue);box-shadow:0 0 0 2px #93c5fd}
+.mchip-name{font-size:10px;font-weight:700;color:var(--g600)}
+
+/* ── REMEMBER ── */
+.rem-item{display:flex;align-items:flex-start;gap:10px;padding:11px 13px;background:#fffbeb;border-left:3px solid #f59e0b;border-radius:0 9px 9px 0;margin-bottom:7px}
+.rem-item.urg{background:#fef2f2;border-left-color:#ef4444}
+
+/* ── REEL LINK ── */
+.rl-item{display:flex;align-items:center;gap:10px;padding:11px 13px;background:#fff;border-radius:10px;box-shadow:var(--sh);margin-bottom:8px}
+.rl-fav{width:34px;height:34px;border-radius:8px;background:linear-gradient(135deg,#1e3a8a,#3b82f6);display:flex;align-items:center;justify-content:center;font-size:15px;flex-shrink:0}
+
+/* ── NOTIF PANEL ── */
+.np{position:fixed;inset:0;background:#fff;z-index:200;overflow-y:auto;max-width:430px;left:50%;transform:translateX(-50%)}
+.np-hdr{background:linear-gradient(135deg,#1e3a8a,#1d4ed8);padding:48px 18px 16px;color:#fff;display:flex;align-items:center;justify-content:space-between}
+
+/* ── BOTTOM SHEET MODAL ── */
+.overlay{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:100;display:flex;align-items:flex-end;justify-content:center}
+.sheet{background:#fff;border-radius:20px 20px 0 0;width:100%;max-width:430px;max-height:90vh;overflow-y:auto}
+.sh-handle{width:36px;height:4px;background:var(--g200);border-radius:2px;margin:11px auto 0}
+.sh-head{display:flex;align-items:center;justify-content:space-between;padding:13px 18px 9px}
+.sh-title{font-size:17px;font-weight:800}
+.sh-close{width:30px;height:30px;border-radius:50%;background:var(--g100);border:none;font-size:17px;cursor:pointer;display:flex;align-items:center;justify-content:center;color:var(--g600)}
+.sh-body{padding:2px 18px 26px}
+
+/* ── QUICKGRID ── */
+.qgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:2px;background:#fff;border-radius:var(--r);overflow:hidden;box-shadow:var(--sh);margin:11px 16px 0}
+.qb{display:flex;flex-direction:column;align-items:center;padding:12px 4px;cursor:pointer;border:none;background:none;font-family:var(--font)}
+.qb:active{background:#f9fafb}
+.qb-ic{font-size:23px;margin-bottom:4px}
+.qb-lbl{font-size:10px;font-weight:700;color:var(--g600);text-align:center;line-height:1.3}
+
+/* ── TIMELINE ── */
+.tl-item{display:flex;gap:11px;padding:6px 0}
+.tl-l{display:flex;flex-direction:column;align-items:center;width:12px}
+.tl-dot{width:12px;height:12px;border-radius:50%;flex-shrink:0}
+.tl-line{width:2px;flex:1;background:var(--g200);margin-top:3px;min-height:14px}
+.tl-body{flex:1;padding-bottom:8px}
+.tl-date{font-size:10px;font-weight:700;color:var(--g400);text-transform:uppercase}
+.tl-text{font-size:13px;font-weight:600;margin-top:1px}
+
+/* ── FILTER ROW ── */
+.frow{display:flex;gap:7px;overflow-x:auto;padding:9px 16px;scrollbar-width:none}
+.frow::-webkit-scrollbar{display:none}
+.fc{padding:6px 13px;border-radius:20px;font-size:12px;font-weight:700;cursor:pointer;white-space:nowrap;border:1.5px solid var(--g200);background:#fff;color:var(--g600);font-family:var(--font)}
+.fc.on{background:var(--blue);color:#fff;border-color:var(--blue)}
+
+/* ── SBOX ── */
+.sgrid{display:grid;grid-template-columns:1fr 1fr;gap:9px;padding:12px 16px 0}
+.sbox{background:#fff;border-radius:10px;padding:12px;box-shadow:var(--sh)}
+.sbox-val{font-size:20px;font-weight:800}
+.sbox-lbl{font-size:10px;color:var(--g400);font-weight:600;margin-top:2px}
+
+/* ── URG TOGGLE ── */
+.urg-row{display:flex;gap:7px;margin-top:5px}
+.urg-btn{flex:1;padding:10px;border-radius:9px;border:1.5px solid var(--g200);cursor:pointer;font-size:12px;font-weight:700;background:#fff;color:var(--g600);font-family:var(--font)}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script>
+// ══════════════════════════════════════════════════
+// CONSTANTS
+// ══════════════════════════════════════════════════
+const COLORS=['#1d4ed8','#d61f69','#7c3aed','#059669','#d97706','#dc2626','#0284c7','#be185d'];
+const TLC=['#db2777','#d97706','#1d4ed8','#059669','#7c3aed','#dc2626','#0284c7','#be185d'];
+const CATS=[{id:'venue',l:'Venue',e:'🏛️',c:'#7c3aed'},{id:'catering',l:'Catering',e:'🍽️',c:'#d97706'},{id:'decor',l:'Décor',e:'🌸',c:'#db2777'},{id:'photo',l:'Photo/Video',e:'📸',c:'#0284c7'},{id:'attire',l:'Attire',e:'👗',c:'#be185d'},{id:'music',l:'Music/DJ',e:'🎵',c:'#059669'},{id:'invites',l:'Invitations',e:'✉️',c:'#ea580c'},{id:'misc',l:'Misc',e:'📦',c:'#6b7280'}];
+const RCLS={yes:'pg',no:'pr',maybe:'py',pending:'pgr'};
+const MCLS={Veg:'pg','Non-Veg':'pr',Jain:'pb',Vegan:'pppl','Gluten-Free':'py'};
+const VCLS={planned:'pgr',filming:'py',editing:'ppk',done:'pg'};
+const VCOL={planned:'#6b7280',filming:'#d97706',editing:'#db2777',done:'#059669'};
+const VICO={Reel:'🎞️',Video:'📹',Film:'🎬',Short:'⚡'};
+const KEY='wallflower_v3';
+const SAVE=['wedding','timeline','members','expenses','tasks','guests','videos','remember','reelLinks'];
+const NOTIFS=[{id:1,ic:'💳',bg:'#dbeafe',t:'Payment Reminder',tx:'Pending amount due for venue',tm:'2 hrs ago',u:true},{id:2,ic:'📋',bg:'#fce7f3',t:'Task Overdue',tx:'Check Tasks tab for overdue items',tm:'5 hrs ago',u:true},{id:3,ic:'🎊',bg:'#dcfce7',t:'RSVP Update',tx:'New guest confirmed attendance',tm:'1 day ago',u:false}];
+
+// ══════════════════════════════════════════════════
+// STATE  (all mutable, no const)
+// ══════════════════════════════════════════════════
+let S={
+  screen:'login', // login | setup | app
+  user:null,
+  loginMid:null,  // member id currently entering password
+  loginErr:'',
+  showAddMember:false, // inline add-member form visible?
+  editMemberId:null,   // inline edit form for which member
+  // ── persisted ──
+  wedding:{bride:'',groom:'',date:'',budget:0},
+  timeline:[],
+  members:[],
+  expenses:[],tasks:[],guests:[],videos:[],remember:[],reelLinks:[],
+  // ── ui ──
+  tab:'home',modal:null,
+  bf:'all',tf:null,gf:'all',vf:'all',rf:'all',
+  gsearch:'',notifOpen:false,toast:null
+};
+let _tt=null, _ct=null;
+
+// ══════════════════════════════════════════════════
+// STORAGE
+// ══════════════════════════════════════════════════
+function persist(){try{const d={};SAVE.forEach(k=>d[k]=S[k]);localStorage.setItem(KEY,JSON.stringify(d));}catch(e){}}
+function hydrate(){
+  try{
+    const r=localStorage.getItem(KEY);if(!r)return;
+    const d=JSON.parse(r);
+    SAVE.forEach(k=>{if(d[k]!==undefined)S[k]=d[k];});
+    if(!S.reelLinks)S.reelLinks=[];
+  }catch(e){}
+}
+
+// ══════════════════════════════════════════════════
+// HELPERS
+// ══════════════════════════════════════════════════
+const uid=()=>Date.now()+Math.floor(Math.random()*99999);
+const fmt=n=>'₹'+Number(n||0).toLocaleString('en-IN');
+const ini=name=>name.split(' ').map(w=>w[0]).join('').slice(0,2).toUpperCase();
+
+function cdLeft(){
+  if(!S.wedding.date)return{d:0,h:0,m:0};
+  const d=new Date(S.wedding.date)-new Date();
+  if(d<=0)return{d:0,h:0,m:0};
+  return{d:Math.floor(d/86400000),h:Math.floor(d%86400000/3600000),m:Math.floor(d%3600000/60000)};
+}
+function tickCd(){
+  const c=cdLeft(),b=document.querySelectorAll('.cnum');
+  if(b.length===3){b[0].textContent=c.d;b[1].textContent=c.h;b[2].textContent=c.m;}
+}
+
+function showToast(msg){
+  S.toast=msg;
+  const el=document.getElementById('toast-el');
+  if(el){el.textContent='✓ '+msg;}
+  else{const t=document.createElement('div');t.id='toast-el';t.className='toast';t.textContent='✓ '+msg;document.body.appendChild(t);}
+  if(_tt)clearTimeout(_tt);
+  _tt=setTimeout(()=>{const e=document.getElementById('toast-el');if(e)e.remove();},2400);
+}
+
+function openM(type,data={}){S.modal={type,data};R();}
+function closeM(){S.modal=null;R();}
+
+function R(){
+  const app=document.getElementById('app');
+  if(S.screen==='login')app.innerHTML=renderLogin();
+  else if(S.screen==='setup')app.innerHTML=renderSetup();
+  else app.innerHTML=renderApp();
+  bindAll();
+  if(_ct)clearInterval(_ct);
+  if(S.screen==='app')_ct=setInterval(tickCd,30000);
+}
+
+// ══════════════════════════════════════════════════
+// LOGIN
+// ══════════════════════════════════════════════════
+function renderLogin(){
+  const hasSave=!!localStorage.getItem(KEY);
+  let pwBlock='';
+  if(S.loginMid){
+    const m=S.members.find(x=>x.id===S.loginMid)||{name:'Member'};
+    pwBlock=`<div class="pw-box">
+      <div style="font-size:13px;font-weight:800;color:#1e40af;margin-bottom:8px">🔒 Password for <b>${m.name}</b></div>
+      ${S.loginErr?`<div class="err-box">${S.loginErr}</div>`:''}
+      <input class="fi" id="pw" type="password" placeholder="Enter password" style="margin-bottom:9px">
+      <div style="display:flex;gap:8px">
+        <button class="btn btn-gray btn-sm" id="pwCancel">Cancel</button>
+        <button class="btn btn-blue" style="flex:1;padding:10px;font-size:13px" id="pwGo">🔓 Login</button>
+      </div>
+    </div>`;
+  }
+  return`<div class="lbg">
+    <div style="font-size:38px;margin-bottom:10px">🌸</div>
+    <div style="color:#fff;font-size:24px;font-weight:800;letter-spacing:-.3px">The Wallflower</div>
+    <div style="color:rgba(255,255,255,.7);font-size:13px;margin:4px 0 22px">Your wedding, beautifully organised</div>
+    <div class="lcard">
+      ${hasSave&&S.members.length?`<div style="background:#f0fdf4;border:1.5px solid #bbf7d0;border-radius:9px;padding:9px 13px;margin-bottom:12px;font-size:12px;font-weight:700;color:#065f46">💾 Data saved — pick your profile to continue</div>`:''}
+      ${S.members.length===0?`<div style="background:#eff6ff;border:1.5px solid #bfdbfe;border-radius:9px;padding:11px 13px;margin-bottom:12px;font-size:13px;color:#1e40af;font-weight:600;text-align:center">👋 No profiles yet — tap <b>Setup</b> to get started</div>`:''}
+      ${S.members.map(m=>`<div class="m-item" data-lid="${m.id}">
+        <div class="m-av" style="background:${m.c}">${m.i}</div>
+        <div style="flex:1"><div style="font-weight:700;font-size:14px">${m.name}</div><div style="font-size:12px;color:var(--g400)">${m.role}</div></div>
+        <span style="font-size:11px;background:var(--g100);padding:3px 8px;border-radius:7px;color:var(--g600);font-weight:700">🔒</span>
+      </div>`).join('')}
+      ${pwBlock}
+      <div style="margin-top:12px">
+        <button class="btn btn-gray" id="goSetup" style="padding:11px;font-size:13px">⚙️ Setup &amp; Settings</button>
+      </div>
+    </div>
+  </div>`;
+}
+
+// ══════════════════════════════════════════════════
+// SETUP  — fully inline, no modals
+// ══════════════════════════════════════════════════
+function renderSetup(){
+  const w=S.wedding;
+  // inline add-member form
+  let addForm='';
+  if(S.showAddMember||S.editMemberId){
+    const isEd=!!S.editMemberId;
+    const em=isEd?S.members.find(x=>x.id===S.editMemberId):null;
+    const selC=em?em.c:COLORS[0];
+    addForm=`<div class="add-member-form" id="amf">
+      <h4>${isEd?'✏️ Edit Member':'➕ New Member'}</h4>
+      <div class="row2" style="margin-bottom:10px">
+        <div class="fg" style="margin-bottom:0"><label>Full Name</label><input class="fi" id="am_n" value="${em?em.name:''}" placeholder="e.g. Anjali"></div>
+        <div class="fg" style="margin-bottom:0"><label>Role</label><input class="fi" id="am_r" value="${em?em.role:''}" placeholder="e.g. Bride"></div>
+      </div>
+      <div class="fg"><label>${isEd?'New Password (blank = keep)':'Password'}</label><input class="fi" id="am_pw" type="password" placeholder="${isEd?'Leave blank to keep':'Set a password'}"></div>
+      <div class="fg" style="margin-bottom:12px"><label>Avatar Colour</label>
+        <div class="color-pick" id="amcp">
+          ${COLORS.map(c=>`<div class="cp-dot${selC===c?' sel':''}" data-cc="${c}" style="background:${c}"></div>`).join('')}
+        </div>
+      </div>
+      <div style="display:flex;gap:8px">
+        <button class="btn btn-gray btn-sm" id="amCancel">Cancel</button>
+        ${isEd?`<button class="btn btn-red btn-sm" id="amDel">🗑️ Remove</button>`:''}
+        <button class="btn btn-green" style="flex:1;padding:10px;font-size:13px" id="amSave">${isEd?'Save Changes':'Add Member'}</button>
+      </div>
+    </div>`;
+  }
+  const hasDanger=S.members.length>0||S.wedding.bride;
+  return`<div class="setup-bg">
+    <div style="display:flex;align-items:center;gap:10px;margin-bottom:14px">
+      <button id="backBtn" style="background:rgba(255,255,255,.2);border:none;color:#fff;padding:7px 13px;border-radius:18px;font-size:13px;font-weight:700;cursor:pointer;font-family:var(--font)">← Back</button>
+      <span style="color:#fff;font-size:18px;font-weight:800">⚙️ Setup &amp; Settings</span>
+    </div>
+
+    <!-- Wedding Details -->
+    <div class="setup-card">
+      <h3>💍 Wedding Details</h3>
+      <p>Names, date and total budget</p>
+      <div class="row2" style="margin-bottom:10px">
+        <div class="fg" style="margin-bottom:0"><label>Bride's Name</label><input class="fi" id="su_b" value="${w.bride}" placeholder="e.g. Anjali"></div>
+        <div class="fg" style="margin-bottom:0"><label>Groom's Name</label><input class="fi" id="su_g" value="${w.groom}" placeholder="e.g. Rohan"></div>
+      </div>
+      <div class="row2" style="margin-bottom:12px">
+        <div class="fg" style="margin-bottom:0"><label>Wedding Date</label><input class="fi" id="su_d" type="date" value="${w.date}"></div>
+        <div class="fg" style="margin-bottom:0"><label>Budget (₹)</label><input class="fi" id="su_bgt" type="number" placeholder="e.g. 2000000" value="${w.budget||''}"></div>
+      </div>
+      <button class="btn btn-blue" id="svWed" style="padding:11px;font-size:13px">💾 Save Wedding Details</button>
+      <div id="svWedMsg" style="font-size:12px;font-weight:700;color:#059669;margin-top:7px;display:none">✅ Saved!</div>
+    </div>
+
+    <!-- Members -->
+    <div class="setup-card">
+      <h3>👤 Members &amp; Passwords</h3>
+      <p>Each person gets their own password. Only they can log in as themselves.</p>
+      ${S.members.map(m=>`<div class="member-row">
+        <div style="width:34px;height:34px;border-radius:50%;background:${m.c};display:flex;align-items:center;justify-content:center;font-weight:800;color:#fff;font-size:13px;flex-shrink:0">${m.i}</div>
+        <div style="flex:1;min-width:0">
+          <div style="font-weight:700;font-size:13px">${m.name}</div>
+          <div style="font-size:11px;color:var(--g400)">${m.role} · 🔒 Password set</div>
+        </div>
+        <button class="ibtn" style="background:#dbeafe;color:#1d4ed8;margin-right:4px" data-em="${m.id}">✏️</button>
+        <button class="ibtn" style="background:#fee2e2;color:#dc2626" data-dm="${m.id}">🗑️</button>
+      </div>`).join('')}
+      ${addForm}
+      ${!S.showAddMember&&!S.editMemberId?`<button class="btn btn-green" id="showAMF" style="padding:11px;font-size:13px;margin-top:${S.members.length?'10px':'0'}">+ Add Member</button>`:''}
+    </div>
+
+    ${S.members.length>0?`<div style="margin-top:14px;margin-bottom:6px">
+      <button class="btn btn-blue" id="goApp" style="padding:13px;font-size:14px">🚀 Go to App →</button>
+    </div>`:''}
+
+    ${hasDanger?`<div class="setup-card" style="border:1.5px solid #fee2e2;margin-top:4px">
+      <h3 style="color:#dc2626">⚠️ Danger Zone</h3>
+      <p>Permanently deletes all wedding data and members.</p>
+      <button class="btn btn-red" id="rstBtn" style="padding:11px;font-size:13px">🗑️ Reset All Data</button>
+    </div>`:''}
+  </div>`;
+}
+
+// ══════════════════════════════════════════════════
+// APP
+// ══════════════════════════════════════════════════
+function renderApp(){
+  const c=cdLeft();const unr=NOTIFS.filter(n=>n.u).length;
+  const tabs=[['home','🏠','Home'],['budget','💸','Budget'],['tasks','✅','Tasks'],['guests','👥','Guests'],['videos','🎬','Reels'],['remember','📌','Notes']];
+  return`
+  <div style="position:sticky;top:0;z-index:50">
+    <div class="hdr">
+      <div class="hdr-row">
+        <div class="hdr-brand"><div class="hdr-logo">🌸</div><div class="hdr-title">The <span>Wallflower</span></div></div>
+        <div style="display:flex;gap:7px;align-items:center">
+          <button class="hdr-btn" id="notifBtn">${unr?`<span class="nbadge">${unr}</span>`:''}🔔</button>
+          <button class="uchip" id="swBtn"><span style="width:7px;height:7px;border-radius:50%;background:#4ade80;display:inline-block"></span>${S.user.name}</button>
+        </div>
+      </div>
+      <div class="cdwn">
+        <div style="display:flex;align-items:center;gap:7px">
+          <div>
+            <div style="color:rgba(255,255,255,.75);font-size:11px;font-weight:700">Countdown</div>
+            <div style="color:#fff;font-size:14px;font-weight:800;margin-top:1px">${S.wedding.bride||'Bride'} 💍 ${S.wedding.groom||'Groom'}</div>
+          </div>
+          <button id="editWedBtn" style="background:rgba(255,255,255,.15);border:none;color:#fff;width:26px;height:26px;border-radius:7px;cursor:pointer;font-size:12px">✏️</button>
+        </div>
+        <div style="display:flex;gap:5px">
+          ${[c.d+'|Days',c.h+'|Hrs',c.m+'|Min'].map(x=>{const[v,l]=x.split('|');return`<div class="cbox"><div class="cnum">${v}</div><div class="clbl">${l}</div></div>`}).join('')}
+        </div>
+      </div>
+    </div>
+    <nav class="tabs">${tabs.map(([id,ic,lb])=>`<button class="tab${S.tab===id?' on':''}" data-tab="${id}"><span class="tab-ic">${ic}</span>${lb}</button>`).join('')}</nav>
+  </div>
+  <div class="page">${renderPage()}</div>
+  ${S.modal?renderModal():''}
+  ${S.notifOpen?renderNotif():''}`;
+}
+
+function renderPage(){
+  if(S.tab==='home')return rHome();
+  if(S.tab==='budget')return rBudget();
+  if(S.tab==='tasks')return rTasks();
+  if(S.tab==='guests')return rGuests();
+  if(S.tab==='videos')return rVideos();
+  if(S.tab==='remember')return rRemember();
+  return '';
+}
+
+// ══════════════════════════════════════════════════
+// HOME
+// ══════════════════════════════════════════════════
+function rHome(){
+  const BG=S.wedding.budget||0;
+  const total=S.expenses.reduce((s,e)=>s+e.total,0);
+  const paid=S.expenses.reduce((s,e)=>s+e.paid,0);
+  const pct=BG?Math.min(100,Math.round(total/BG*100)):0;
+  const tg=S.guests.reduce((s,g)=>s+1+g.plus,0);
+  const conf=S.guests.filter(g=>g.rsvp==='yes').reduce((s,g)=>s+1+g.plus,0);
+  const pend=S.tasks.filter(t=>!t.done).length;
+  return`
+  <div style="padding:13px 16px 0">
+    <div style="background:linear-gradient(135deg,#1e3a8a,#1d4ed8);border-radius:13px;padding:16px;color:#fff;box-shadow:0 4px 14px rgba(30,58,138,.3)">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:4px">
+        <div style="font-size:11px;opacity:.7;font-weight:700;text-transform:uppercase;letter-spacing:.7px">Total Budget</div>
+        <button data-qa="ws" style="background:rgba(255,255,255,.18);border:none;color:#fff;padding:5px 10px;border-radius:7px;font-size:11px;font-weight:700;cursor:pointer;font-family:var(--font)">✏️ Edit</button>
+      </div>
+      <div style="font-size:26px;font-weight:800;letter-spacing:-1px">${BG?fmt(BG):'Not set'}</div>
+      ${BG?`<div style="background:rgba(255,255,255,.2);border-radius:6px;height:6px;margin:10px 0 7px;overflow:hidden"><div style="height:100%;width:${pct}%;background:linear-gradient(90deg,#60a5fa,#a78bfa);border-radius:6px"></div></div>
+      <div style="font-size:11px;opacity:.7">${fmt(total)} spent · ${fmt(BG-total)} left</div>
+      <div style="display:grid;grid-template-columns:1fr 1fr 1fr;text-align:center;margin-top:10px">
+        <div><div style="font-size:13px;font-weight:800">${fmt(paid)}</div><div style="font-size:10px;opacity:.7;margin-top:1px">Paid</div></div>
+        <div><div style="font-size:13px;font-weight:800;color:#fbbf24">${fmt(total-paid)}</div><div style="font-size:10px;opacity:.7;margin-top:1px">Due</div></div>
+        <div><div style="font-size:13px;font-weight:800">${S.expenses.length}</div><div style="font-size:10px;opacity:.7;margin-top:1px">Items</div></div>
+      </div>`:'<div style="opacity:.65;font-size:12px;margin-top:6px">Tap ✏️ Edit to set your wedding budget</div>'}
+    </div>
+  </div>
+  <div class="sgrid">
+    <div class="sbox"><div class="sbox-val" style="color:#1d4ed8">${conf}/${tg}</div><div class="sbox-lbl">Guests Confirmed</div></div>
+    <div class="sbox"><div class="sbox-val" style="color:#d61f69">${pend}</div><div class="sbox-lbl">Tasks Pending</div></div>
+    <div class="sbox"><div class="sbox-val" style="color:#059669">${S.tasks.filter(t=>t.done).length}</div><div class="sbox-lbl">Tasks Done</div></div>
+    <div class="sbox"><div class="sbox-val" style="color:#d97706">${S.videos.filter(v=>v.status==='done').length}/${S.videos.length}</div><div class="sbox-lbl">Videos Done</div></div>
+  </div>
+  <div class="qgrid">
+    ${[['💸','Add Expense','ae'],['✅','Add Task','at'],['👥','Add Guest','ag'],['🎬','Add Reel','av'],['📌','Add Note','ar'],['📊','Budget','tb'],['👤','Members','mg'],['⚙️','Settings','ws']].map(([ic,lb,a])=>`<button class="qb" data-qa="${a}"><div class="qb-ic">${ic}</div><div class="qb-lbl">${lb}</div></button>`).join('')}
+  </div>
+  ${S.expenses.length>0?`<div class="sec">
+    <div class="sec-hd"><div class="sec-title">Recent Expenses</div><button class="sec-btn" data-tab="budget">View All →</button></div>
+    <div class="card">${S.expenses.slice(0,3).map(e=>{const c=CATS.find(x=>x.id===e.cat);const pp=Math.round(e.paid/e.total*100);return`
+      <div class="row-item" data-ee="${e.id}">
+        <div class="ri-ic" style="background:${c.c}18">${c.e}</div>
+        <div class="ri-body"><div class="ri-title">${e.name}</div><div class="ri-sub">${c.l} · ${e.method}</div>
+          <div style="display:flex;align-items:center;gap:6px;margin-top:3px">
+            <div class="prog" style="flex:1"><div class="prog-f" style="width:${pp}%;background:${c.c}"></div></div>
+            <span style="font-size:10px;font-weight:700;color:${c.c}">${pp}%</span>
+          </div>
+        </div>
+        <div class="ri-right"><div style="font-size:13px;font-weight:800">${fmt(e.total)}</div><span class="pill ${e.status==='paid'?'pg':'py'}">${e.status}</span></div>
+      </div>`}).join('')}</div>
+  </div>`:''}
+  <div class="sec" style="padding-bottom:14px">
+    <div class="sec-hd"><div class="sec-title">Wedding Timeline</div><button class="sec-btn" id="addTlBtn">+ Add</button></div>
+    ${S.timeline.length===0?`<div class="empty"><i>🗓️</i>No events yet</div>`:
+    `<div class="card" style="padding:11px 15px">
+      ${S.timeline.map((t,i,a)=>`<div class="tl-item">
+        <div class="tl-l"><div class="tl-dot" style="background:${t.color}"></div>${i<a.length-1?'<div class="tl-line"></div>':''}</div>
+        <div class="tl-body" style="display:flex;justify-content:space-between;gap:7px">
+          <div><div class="tl-date">${t.date}</div><div class="tl-text">${t.text}</div></div>
+          <div style="display:flex;gap:4px;flex-shrink:0">
+            <button class="ibtn" style="background:#dbeafe;color:#1d4ed8;width:26px;height:26px;font-size:11px" data-etl="${t.id}">✏️</button>
+            <button class="ibtn" style="background:#fee2e2;color:#dc2626;width:26px;height:26px;font-size:11px" data-dtl="${t.id}">🗑️</button>
+          </div>
+        </div>
+      </div>`).join('')}
+    </div>`}
+  </div>`;
+}
+
+// ══════════════════════════════════════════════════
+// BUDGET
+// ══════════════════════════════════════════════════
+function rBudget(){
+  const BG=S.wedding.budget||0;
+  const all=S.expenses;
+  const list=S.bf==='all'?all:all.filter(e=>e.status===S.bf);
+  const total=all.reduce((s,e)=>s+e.total,0);
+  const paid=all.reduce((s,e)=>s+e.paid,0);
+  const cats=CATS.map(c=>({...c,sum:all.filter(e=>e.cat===c.id).reduce((s,e)=>s+e.total,0)})).filter(c=>c.sum>0).sort((a,b)=>b.sum-a.sum);
+  return`
+  <div style="padding:13px 16px 0">
+    <div style="background:linear-gradient(135deg,#1e3a8a,#1d4ed8);border-radius:13px;padding:16px;color:#fff;box-shadow:0 4px 14px rgba(30,58,138,.3)">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:3px">
+        <div style="font-size:11px;opacity:.7;font-weight:700;text-transform:uppercase;letter-spacing:.7px">Total Budget</div>
+        <button data-qa="ws" style="background:rgba(255,255,255,.18);border:none;color:#fff;padding:4px 9px;border-radius:7px;font-size:11px;font-weight:700;cursor:pointer;font-family:var(--font)">✏️ Edit</button>
+      </div>
+      <div style="font-size:24px;font-weight:800">${BG?fmt(BG):'Not set — tap Edit'}</div>
+      ${BG?`<div style="background:rgba(255,255,255,.2);border-radius:6px;height:6px;margin:10px 0 8px;overflow:hidden"><div style="height:100%;width:${Math.min(100,Math.round(total/BG*100))}%;background:linear-gradient(90deg,#60a5fa,#a78bfa);border-radius:6px"></div></div>
+      <div style="display:grid;grid-template-columns:1fr 1fr 1fr;text-align:center">
+        <div><div style="font-size:13px;font-weight:800">${fmt(total)}</div><div style="font-size:10px;opacity:.7;margin-top:1px">Spent</div></div>
+        <div><div style="font-size:13px;font-weight:800;color:#4ade80">${fmt(paid)}</div><div style="font-size:10px;opacity:.7;margin-top:1px">Paid</div></div>
+        <div><div style="font-size:13px;font-weight:800;color:#fbbf24">${fmt(BG-total)}</div><div style="font-size:10px;opacity:.7;margin-top:1px">Left</div></div>
+      </div>`:''}
+    </div>
+    ${cats.length?`<div class="card" style="margin-top:10px;padding:13px 15px">
+      <div style="font-weight:800;font-size:14px;margin-bottom:9px">By Category</div>
+      ${cats.map(c=>`<div style="margin-bottom:8px">
+        <div style="display:flex;justify-content:space-between;margin-bottom:2px">
+          <span style="font-size:13px;font-weight:600">${c.e} ${c.l}</span><span style="font-size:13px;font-weight:800">${fmt(c.sum)}</span>
+        </div>
+        <div class="prog"><div class="prog-f" style="width:${BG?Math.min(100,c.sum/BG*100):40}%;background:${c.c}"></div></div>
+      </div>`).join('')}
+    </div>`:''}
+  </div>
+  <div class="frow">${[['all','All'],['paid','✅ Paid'],['pending','⏳ Pending']].map(([v,l])=>`<button class="fc${S.bf===v?' on':''}" data-bf="${v}">${l}</button>`).join('')}</div>
+  <div class="sec" style="padding-bottom:14px">
+    <div class="sec-hd"><div class="sec-title">Expenses (${list.length})</div><button class="sec-btn" id="addExpBtn">+ Add</button></div>
+    <div class="card">
+      ${list.length===0?`<div class="empty"><i>💸</i>No expenses yet</div>`:
+      list.map(e=>{const c=CATS.find(x=>x.id===e.cat);const pp=Math.round(e.paid/e.total*100);return`
+      <div class="sw-wrap">
+        <div class="sw-inner"><div class="row-item" style="border-bottom:none" data-ee="${e.id}">
+          <div class="ri-ic" style="background:${c.c}15">${c.e}</div>
+          <div class="ri-body">
+            <div class="ri-title">${e.name}</div><div class="ri-sub">${c.l} · ${e.method} · ${e.date}</div>
+            <div style="display:flex;align-items:center;gap:6px;margin-top:4px">
+              <div class="prog" style="flex:1"><div class="prog-f" style="width:${pp}%;background:${c.c}"></div></div>
+              <span style="font-size:10px;font-weight:700;color:${c.c}">${fmt(e.paid)} paid</span>
+            </div>
+          </div>
+          <div class="ri-right"><div style="font-size:13px;font-weight:800">${fmt(e.total)}</div><span class="pill ${e.status==='paid'?'pg':'py'}">${e.status}</span></div>
+        </div></div>
+        <div class="sw-acts">
+          <button class="sw-btn sw-edit" data-ee="${e.id}">✏️<span class="sw-lbl">Edit</span></button>
+          <button class="sw-btn sw-del" data-de="${e.id}">🗑️<span class="sw-lbl">Delete</span></button>
+        </div>
+      </div>`}).join('')}
+    </div>
+  </div>
+  <button class="fab" id="fabExp">+</button>`;
+}
+
+// ══════════════════════════════════════════════════
+// TASKS
+// ══════════════════════════════════════════════════
+function rTasks(){
+  const mid=S.tf||(S.members[0]&&S.members[0].id)||null;
+  if(!mid)return`<div class="empty" style="padding-top:60px"><i>👤</i>Add members in Settings first</div>`;
+  const myT=S.tasks.filter(t=>t.member===mid);
+  const allDone=S.tasks.filter(t=>t.done).length;
+  const pct=S.tasks.length?Math.round(allDone/S.tasks.length*100):0;
+  return`
+  <div style="padding:13px 16px 0">
+    <div style="background:linear-gradient(135deg,#831843,#be185d);border-radius:13px;padding:14px;color:#fff;display:flex;gap:13px;align-items:center;box-shadow:0 4px 14px rgba(190,24,93,.3)">
+      <svg width="60" height="60" viewBox="0 0 64 64">
+        <circle cx="32" cy="32" r="26" fill="none" stroke="rgba(255,255,255,.2)" stroke-width="8"/>
+        <circle cx="32" cy="32" r="26" fill="none" stroke="#fff" stroke-width="8"
+          stroke-dasharray="${2*Math.PI*26}" stroke-dashoffset="${2*Math.PI*26*(1-pct/100)}"
+          transform="rotate(-90 32 32)" stroke-linecap="round"/>
+        <text x="32" y="37" text-anchor="middle" fill="#fff" font-size="13" font-weight="800" font-family="Plus Jakarta Sans">${pct}%</text>
+      </svg>
+      <div>
+        <div style="font-size:20px;font-weight:800">${allDone}/${S.tasks.length} Done</div>
+        <div style="opacity:.8;font-size:12px;margin-top:2px">${S.tasks.length-allDone} tasks remaining</div>
+      </div>
+    </div>
+  </div>
+  <div class="mscroll" style="padding-top:11px">
+    ${S.members.map(m=>{const cnt=S.tasks.filter(t=>t.member===m.id&&!t.done).length;return`
+      <div class="mchip${mid===m.id?' on':''}" data-sm="${m.id}">
+        <div class="mav" style="background:${m.c}">${m.i}</div>
+        <div class="mchip-name">${m.name.split(' ')[0]}</div>
+        ${cnt?`<span style="font-size:9px;background:#ef4444;color:#fff;border-radius:9px;padding:1px 5px;font-weight:700">${cnt}</span>`:''}
+      </div>`}).join('')}
+    <div class="mchip" id="addMBtn2"><div style="width:48px;height:48px;border-radius:50%;background:#f3f4f6;border:2px dashed var(--g200);display:flex;align-items:center;justify-content:center;font-size:20px;color:var(--g400)">+</div><div class="mchip-name">Add</div></div>
+  </div>
+  <div class="sec" style="padding-bottom:14px">
+    <div class="sec-hd">
+      <div class="sec-title">${S.members.find(m=>m.id===mid)?.name||''}'s Tasks</div>
+      <button class="sec-btn" id="addTaskBtn">+ Add</button>
+    </div>
+    <div class="card">
+      ${myT.length===0?`<div class="empty"><i>🎉</i>All clear!</div>`:
+      myT.map(t=>`<div class="task-row">
+        <div class="tcb${t.done?' done':''}" data-tog="${t.id}">${t.done?'✓':''}</div>
+        <div class="task-body">
+          <div class="task-text${t.done?' done':''}">${t.text}</div>
+          <div class="task-meta">
+            <div class="pdot" style="background:${t.priority==='high'?'#ef4444':t.priority==='med'?'#f59e0b':'#10b981'}"></div>
+            <span>${t.priority==='high'?'High':t.priority==='med'?'Med':'Low'}</span>
+            ${t.due?`<span>· ${t.due}</span>`:''}
+          </div>
+        </div>
+        <div class="task-acts">
+          <button class="ibtn" style="background:#dbeafe;color:#1d4ed8" data-et="${t.id}">✏️</button>
+          <button class="ibtn" style="background:#fee2e2;color:#dc2626" data-dt="${t.id}">🗑️</button>
+        </div>
+      </div>`).join('')}
+    </div>
+  </div>
+  <button class="fab" id="fabTask">+</button>`;
+}
+
+// ══════════════════════════════════════════════════
+// GUESTS
+// ══════════════════════════════════════════════════
+function rGuests(){
+  const q=S.gsearch.toLowerCase();
+  let list=S.guests;
+  if(S.gf!=='all')list=list.filter(g=>['bride','groom'].includes(S.gf)?g.side===S.gf:g.rsvp===S.gf);
+  if(q)list=list.filter(g=>g.name.toLowerCase().includes(q)||g.rel.toLowerCase().includes(q));
+  const tg=S.guests.reduce((s,g)=>s+1+g.plus,0);
+  const conf=S.guests.filter(g=>g.rsvp==='yes').reduce((s,g)=>s+1+g.plus,0);
+  return`
+  <div style="padding:13px 16px 0">
+    <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:7px">
+      ${[[tg,'Total','#1d4ed8'],[conf,'Yes','#059669'],[S.guests.filter(g=>g.rsvp==='pending').length,'Pending','#d97706'],[S.guests.filter(g=>g.gift==='Received').length,'Gifts','#d61f69']].map(([v,l,c])=>`
+        <div style="background:#fff;border-radius:9px;padding:9px 5px;text-align:center;box-shadow:var(--sh)">
+          <div style="font-size:19px;font-weight:800;color:${c}">${v}</div>
+          <div style="font-size:10px;font-weight:700;color:var(--g400);margin-top:1px">${l}</div>
+        </div>`).join('')}
+    </div>
+  </div>
+  <div class="sbar"><div class="sbar-inner"><span>🔍</span><input id="gsearch" type="text" placeholder="Search guests..." value="${S.gsearch}"></div></div>
+  <div class="frow">${[['all','All'],['yes','✅ Yes'],['pending','⏳ Pending'],['maybe','🤔 Maybe'],['no','❌ No'],['bride',"👰 Bride's"],['groom',"🤵 Groom's"]].map(([v,l])=>`<button class="fc${S.gf===v?' on':''}" data-gf="${v}">${l}</button>`).join('')}</div>
+  <div class="sec" style="padding-bottom:14px">
+    <div class="sec-hd"><div class="sec-title">Guests (${list.length})</div><button class="sec-btn" id="addGuestBtn">+ Add</button></div>
+    <div class="card">
+      ${list.length===0?`<div class="empty"><i>👥</i>No guests found</div>`:
+      list.map(g=>`<div class="sw-wrap">
+        <div class="sw-inner"><div class="row-item" style="border-bottom:none" data-eg="${g.id}">
+          <div style="width:38px;height:38px;border-radius:50%;background:${g.side==='bride'?'#db2777':g.side==='groom'?'#1d4ed8':'#7c3aed'};display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:800;color:#fff;flex-shrink:0">${ini(g.name)}</div>
+          <div class="ri-body">
+            <div class="ri-title">${g.name}</div>
+            <div class="ri-sub">${g.rel}${g.plus>0?` · +${g.plus}`:''}</div>
+            <div style="display:flex;gap:4px;margin-top:4px;flex-wrap:wrap">
+              <span class="pill ${RCLS[g.rsvp]||'pgr'}">${g.rsvp.toUpperCase()}</span>
+              <span class="pill ${MCLS[g.meal]||'pgr'}">${g.meal}</span>
+              <span class="pill ${g.gift==='Received'?'pg':'pgr'}">🎁 ${g.gift}</span>
+            </div>
+          </div>
+        </div></div>
+        <div class="sw-acts">
+          <button class="sw-btn sw-edit" data-eg="${g.id}">✏️<span class="sw-lbl">Edit</span></button>
+          <button class="sw-btn sw-del" data-dg="${g.id}">🗑️<span class="sw-lbl">Del</span></button>
+        </div>
+      </div>`).join('')}
+    </div>
+  </div>
+  <button class="fab" id="fabGuest">+</button>`;
+}
+
+// ══════════════════════════════════════════════════
+// VIDEOS / REELS
+// ══════════════════════════════════════════════════
+function rVideos(){
+  const showLinks=S.vf==='links';
+  const list=showLinks?[]:S.vf==='all'?S.videos:S.videos.filter(v=>v.status===S.vf);
+  const plat=url=>{if(!url)return{ic:'🔗',n:'Link'};if(url.includes('instagram'))return{ic:'📸',n:'Instagram'};if(url.includes('youtu'))return{ic:'▶️',n:'YouTube'};if(url.includes('tiktok'))return{ic:'🎵',n:'TikTok'};if(url.includes('pinterest'))return{ic:'📌',n:'Pinterest'};return{ic:'🔗',n:'Link'};};
+  return`
+  <div style="padding:13px 16px 0">
+    <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:7px">
+      ${[['planned','Planned','#6b7280'],['filming','Filming','#d97706'],['editing','Editing','#db2777'],['done','Done','#059669']].map(([s,l,c])=>`
+        <div style="background:#fff;border-radius:9px;padding:9px 5px;text-align:center;box-shadow:var(--sh)">
+          <div style="font-size:19px;font-weight:800;color:${c}">${S.videos.filter(v=>v.status===s).length}</div>
+          <div style="font-size:10px;font-weight:700;color:var(--g400);margin-top:1px">${l}</div>
+        </div>`).join('')}
+    </div>
+  </div>
+  <div class="frow">${[['all','All'],['planned','Planned'],['filming','Filming'],['editing','Editing'],['done','Done'],['links','🔗 Reel Links']].map(([v,l])=>`<button class="fc${S.vf===v?' on':''}" data-vf="${v}">${l}</button>`).join('')}</div>
+  ${showLinks?`
+  <div class="sec" style="padding-bottom:14px">
+    <div class="sec-hd"><div class="sec-title">Saved Reel Links (${S.reelLinks.length})</div><button class="sec-btn" id="addRlBtn">+ Save Link</button></div>
+    ${S.reelLinks.length===0?`<div class="empty"><i>🔗</i>No links saved yet</div>`:
+    `<div style="padding:0 16px">${S.reelLinks.map(rl=>{const p=plat(rl.url);return`<div class="rl-item">
+      <div class="rl-fav">${p.ic}</div>
+      <div style="flex:1;min-width:0">
+        <div style="font-size:13px;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${rl.title||rl.url}</div>
+        <div style="font-size:11px;color:var(--g400);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;margin-top:1px">${rl.url}</div>
+        ${rl.note?`<div style="font-size:11px;color:#6b7280;margin-top:2px;font-style:italic">"${rl.note}"</div>`:''}
+        <div style="display:flex;gap:4px;margin-top:4px">
+          <span class="pill pgr" style="font-size:10px">${p.n}</span>
+          ${rl.tag?`<span class="pill pb" style="font-size:10px">${rl.tag}</span>`:''}
+        </div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:4px;flex-shrink:0">
+        <a href="${rl.url}" target="_blank" style="width:28px;height:28px;border-radius:7px;background:#dbeafe;display:flex;align-items:center;justify-content:center;font-size:13px;text-decoration:none">↗️</a>
+        <button class="ibtn" style="background:#dbeafe;color:#1d4ed8" data-erl="${rl.id}">✏️</button>
+        <button class="ibtn" style="background:#fee2e2;color:#dc2626" data-drl="${rl.id}">🗑️</button>
+      </div>
+    </div>`}).join('')}</div>`}
+    <button class="fab" id="fabRl">+</button>
+  </div>`:`
+  <div class="sec" style="padding-bottom:14px">
+    <div class="sec-hd"><div class="sec-title">Videos &amp; Reels (${list.length})</div><button class="sec-btn" id="addVideoBtn">+ Add</button></div>
+    <div style="display:flex;flex-direction:column;gap:9px">
+      ${list.length===0?`<div class="empty"><i>🎬</i>Nothing here yet</div>`:
+      list.map(v=>{const a=S.members.find(m=>m.id===v.assigned);return`<div class="card" style="padding:13px">
+        <div style="display:flex;gap:11px">
+          <div style="width:54px;height:42px;border-radius:9px;background:#1e3a8a18;display:flex;align-items:center;justify-content:center;font-size:21px;flex-shrink:0">${VICO[v.type]||'📹'}</div>
+          <div style="flex:1;min-width:0">
+            <div style="display:flex;justify-content:space-between;gap:7px">
+              <div style="font-size:13px;font-weight:700">${v.title}</div>
+              <span class="pill ${VCLS[v.status]}" style="font-size:10px;flex-shrink:0">${v.status}</span>
+            </div>
+            <div style="font-size:11px;color:var(--g400);margin-top:2px">${v.type} · ${v.duration}${a?` · ${a.name}`:''}</div>
+            <div class="prog" style="margin-top:6px"><div class="prog-f" style="width:${v.progress}%;background:${VCOL[v.status]}"></div></div>
+            <div style="display:flex;justify-content:space-between;margin-top:2px"><span style="font-size:10px;color:var(--g400)">Progress</span><span style="font-size:10px;font-weight:700;color:${VCOL[v.status]}">${v.progress}%</span></div>
+          </div>
+        </div>
+        <div style="display:flex;gap:7px;margin-top:10px;border-top:1px solid var(--g100);padding-top:9px">
+          <button class="btn btn-gray btn-sm" data-ev="${v.id}">✏️ Edit</button>
+          <button class="btn btn-red btn-sm" data-dv="${v.id}">🗑️</button>
+        </div>
+      </div>`}).join('')}
+    </div>
+    <button class="fab" id="fabVideo">+</button>
+  </div>`}`;
+}
+
+// ══════════════════════════════════════════════════
+// REMEMBER
+// ══════════════════════════════════════════════════
+function rRemember(){
+  const list=S.rf==='all'?S.remember:S.rf==='urgent'?S.remember.filter(r=>r.urgent):S.remember.filter(r=>!r.urgent);
+  return`
+  <div style="padding:13px 16px 0">
+    <div style="background:linear-gradient(135deg,#92400e,#d97706);border-radius:13px;padding:14px;color:#fff;box-shadow:0 4px 14px rgba(217,119,6,.3)">
+      <div style="font-size:11px;opacity:.7;font-weight:700;text-transform:uppercase;letter-spacing:.7px">📌 Things to Remember</div>
+      <div style="font-size:26px;font-weight:800;margin-top:3px">${S.remember.filter(r=>r.urgent).length} Urgent</div>
+      <div style="opacity:.8;font-size:12px;margin-top:1px">${S.remember.length} total reminders</div>
+    </div>
+  </div>
+  <div class="frow">${[['all','All'],['urgent','🔴 Urgent'],['normal','🟢 Normal']].map(([v,l])=>`<button class="fc${S.rf===v?' on':''}" data-rf="${v}">${l}</button>`).join('')}</div>
+  <div class="sec" style="padding-bottom:14px">
+    <div class="sec-hd"><div class="sec-title">Reminders (${list.length})</div><button class="sec-btn" id="addRemBtn">+ Add</button></div>
+    ${list.length===0?`<div class="empty"><i>📌</i>No reminders</div>`:
+    list.map(r=>`<div class="rem-item${r.urgent?' urg':''}">
+      <span style="font-size:19px;flex-shrink:0">${r.urgent?'🔴':'📌'}</span>
+      <div style="flex:1;min-width:0">
+        <div style="font-size:13px;font-weight:500;line-height:1.4">${r.text}</div>
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-top:5px">
+          <span class="pill ${r.urgent?'pr':'py'}" style="font-size:10px">${r.cat}</span>
+          <div style="display:flex;gap:5px">
+            <button class="ibtn" style="background:#dbeafe;color:#1d4ed8" data-er="${r.id}">✏️</button>
+            <button class="ibtn" style="background:#fee2e2;color:#dc2626" data-dr="${r.id}">✕</button>
+          </div>
+        </div>
+      </div>
+    </div>`).join('')}
+  </div>
+  <button class="fab" id="fabRem">+</button>`;
+}
+
+// ══════════════════════════════════════════════════
+// MODAL
+// ══════════════════════════════════════════════════
+function renderModal(){
+  const{type,data:D}=S.modal;
+  const isEd=!!(D&&D.id);
+  const cOpt=CATS.map(c=>`<option value="${c.id}"${D&&D.cat===c.id?' selected':''}>${c.e} ${c.l}</option>`).join('');
+  const mOpt=S.members.map(m=>`<option value="${m.id}"${D&&(D.assigned===m.id||D.member===m.id)?' selected':''}>${m.name}</option>`).join('');
+  let title='',body='';
+
+  if(type==='expense'){
+    title=isEd?'Edit Expense':'Add Expense';const e=D||{};
+    body=`<div class="fg"><label>Expense Name</label><input class="fi" id="e_n" value="${e.name||''}" placeholder="e.g. DJ for Sangeet"></div>
+    <div class="row2">
+      <div class="fg"><label>Total (₹)</label><input class="fi" id="e_t" type="number" value="${e.total||''}" placeholder="0"></div>
+      <div class="fg"><label>Paid (₹)</label><input class="fi" id="e_p" type="number" value="${e.paid||''}" placeholder="0"></div>
+    </div>
+    <div class="fg"><label>Category</label><select class="fi" id="e_c">${cOpt}</select></div>
+    <div class="row2">
+      <div class="fg"><label>Method</label><select class="fi" id="e_m">${['UPI','Cash','Card','Bank Transfer','Cheque'].map(x=>`<option${D&&D.method===x?' selected':''}>${x}</option>`).join('')}</select></div>
+      <div class="fg"><label>Status</label><select class="fi" id="e_s"><option value="pending"${!D||D.status==='pending'?' selected':''}>⏳ Pending</option><option value="paid"${D&&D.status==='paid'?' selected':''}>✅ Paid</option></select></div>
+    </div>
+    <div class="fg"><label>Date</label><input class="fi" id="e_d" type="date" value="${e.date||new Date().toISOString().split('T')[0]}"></div>
+    <div style="display:flex;gap:8px">${isEd?`<button class="btn btn-red" id="mDE" style="padding:12px;width:52px">🗑️</button>`:''}<button class="btn btn-blue" id="mSE" style="flex:1;padding:12px">${isEd?'Save Changes':'Add Expense'}</button></div>`;
+  }
+  else if(type==='task'){
+    title=isEd?'Edit Task':'Add Task';const t=D||{};
+    body=`<div class="fg"><label>Task</label><input class="fi" id="t_t" value="${t.text||''}" placeholder="What needs to be done?"></div>
+    <div class="row2">
+      <div class="fg"><label>Assign To</label><select class="fi" id="t_m">${mOpt||'<option>No members</option>'}</select></div>
+      <div class="fg"><label>Priority</label><select class="fi" id="t_p"><option value="high"${t.priority==='high'?' selected':''}>🔴 High</option><option value="med"${!t.priority||t.priority==='med'?' selected':''}>🟡 Med</option><option value="low"${t.priority==='low'?' selected':''}>🟢 Low</option></select></div>
+    </div>
+    <div class="fg"><label>Due (optional)</label><input class="fi" id="t_d" value="${t.due||''}" placeholder="e.g. Dec 10"></div>
+    <div style="display:flex;gap:8px">${isEd?`<button class="btn btn-red" id="mDT" style="padding:12px;width:52px">🗑️</button>`:''}<button class="btn btn-blue" id="mST" style="flex:1;padding:12px">${isEd?'Save Changes':'Add Task'}</button></div>`;
+  }
+  else if(type==='guest'){
+    title=isEd?'Edit Guest':'Add Guest';const g=D||{};
+    body=`<div class="fg"><label>Name</label><input class="fi" id="g_n" value="${g.name||''}" placeholder="e.g. The Patel Family"></div>
+    <div class="fg"><label>Relation</label><input class="fi" id="g_r" value="${g.rel||''}" placeholder="e.g. Bride's Friend"></div>
+    <div class="row2">
+      <div class="fg"><label>RSVP</label><select class="fi" id="g_rv">${['pending','yes','no','maybe'].map(v=>`<option value="${v}"${g.rsvp===v?' selected':''}>${v.charAt(0).toUpperCase()+v.slice(1)}</option>`).join('')}</select></div>
+      <div class="fg"><label>Plus Ones</label><input class="fi" id="g_pl" type="number" min="0" value="${g.plus||0}"></div>
+    </div>
+    <div class="row2">
+      <div class="fg"><label>Meal</label><select class="fi" id="g_m">${['Veg','Non-Veg','Jain','Vegan','Gluten-Free'].map(x=>`<option${g.meal===x?' selected':''}>${x}</option>`).join('')}</select></div>
+      <div class="fg"><label>Side</label><select class="fi" id="g_s"><option value="bride"${g.side==='bride'?' selected':''}>Bride's</option><option value="groom"${g.side==='groom'?' selected':''}>Groom's</option><option value="both"${!g.side||g.side==='both'?' selected':''}>Both</option></select></div>
+    </div>
+    <div class="row2">
+      <div class="fg"><label>Gift</label><select class="fi" id="g_g">${['Pending','Received','None'].map(v=>`<option${g.gift===v?' selected':''}>${v}</option>`).join('')}</select></div>
+      <div class="fg"><label>Phone</label><input class="fi" id="g_ph" type="tel" value="${g.phone||''}" placeholder="9876543210"></div>
+    </div>
+    <div style="display:flex;gap:8px">${isEd?`<button class="btn btn-red" id="mDG" style="padding:12px;width:52px">🗑️</button>`:''}<button class="btn btn-blue" id="mSG" style="flex:1;padding:12px">${isEd?'Save Changes':'Add Guest'}</button></div>`;
+  }
+  else if(type==='video'){
+    title=isEd?'Edit Reel/Video':'Add Reel / Video';const v=D||{};
+    body=`<div class="fg"><label>Title</label><input class="fi" id="v_t" value="${v.title||''}" placeholder="e.g. First Dance Reel"></div>
+    <div class="row2">
+      <div class="fg"><label>Type</label><select class="fi" id="v_ty">${['Reel','Video','Film','Short'].map(x=>`<option${v.type===x?' selected':''}>${x}</option>`).join('')}</select></div>
+      <div class="fg"><label>Duration</label><input class="fi" id="v_d" value="${v.duration||''}" placeholder="30s"></div>
+    </div>
+    <div class="row2">
+      <div class="fg"><label>Status</label><select class="fi" id="v_s">${['planned','filming','editing','done'].map(x=>`<option value="${x}"${v.status===x?' selected':''}>${x.charAt(0).toUpperCase()+x.slice(1)}</option>`).join('')}</select></div>
+      <div class="fg"><label>Assigned To</label><select class="fi" id="v_a">${mOpt||'<option>—</option>'}</select></div>
+    </div>
+    <div class="fg"><label>Progress: <span id="pv">${v.progress||0}</span>%</label>
+      <input type="range" min="0" max="100" value="${v.progress||0}" id="v_pr" style="width:100%;accent-color:var(--blue);margin-top:5px" oninput="document.getElementById('pv').textContent=this.value">
+    </div>
+    <div style="display:flex;gap:8px">${isEd?`<button class="btn btn-red" id="mDV" style="padding:12px;width:52px">🗑️</button>`:''}<button class="btn btn-blue" id="mSV" style="flex:1;padding:12px">${isEd?'Save Changes':'Add Video'}</button></div>`;
+  }
+  else if(type==='reelLink'){
+    title=isEd?'Edit Link':'Save Reel Link';const rl=D||{};
+    body=`<div class="fg"><label>URL</label><input class="fi" id="rl_u" type="url" value="${rl.url||''}" placeholder="https://www.instagram.com/reel/..."></div>
+    <div class="fg"><label>Title</label><input class="fi" id="rl_t" value="${rl.title||''}" placeholder="e.g. Bride entry idea"></div>
+    <div class="row2">
+      <div class="fg"><label>Tag</label><select class="fi" id="rl_tg">${['','Entrance','Dance','Décor','Outfit','Couple','Ceremony','Reception','Fun'].map(x=>`<option value="${x}"${rl.tag===x?' selected':''}>${x||'None'}</option>`).join('')}</select></div>
+      <div class="fg"><label>Note</label><input class="fi" id="rl_n" value="${rl.note||''}" placeholder="Quick note"></div>
+    </div>
+    <div style="display:flex;gap:8px">${isEd?`<button class="btn btn-red" id="mDRL" style="padding:12px;width:52px">🗑️</button>`:''}<button class="btn btn-blue" id="mSRL" style="flex:1;padding:12px">${isEd?'Save Changes':'Save Link'}</button></div>`;
+  }
+  else if(type==='remember'){
+    title=isEd?'Edit Reminder':'Add Reminder';const r=D||{};
+    body=`<div class="fg"><label>Reminder</label><textarea class="fi" id="r_t" rows="3" placeholder="What to remember...">${r.text||''}</textarea></div>
+    <div class="row2">
+      <div class="fg"><label>Category</label><select class="fi" id="r_c">${['Catering','Attire','Décor','Coordination','Logistics','Music','General'].map(c=>`<option${r.cat===c?' selected':''}>${c}</option>`).join('')}</select></div>
+      <div class="fg"><label>Urgency</label><div class="urg-row">
+        <button id="urgN" class="urg-btn" style="border-color:${!r.urgent?'#059669':'var(--g200)'};background:${!r.urgent?'#dcfce7':'#fff'};color:${!r.urgent?'#15803d':'var(--g600)'}">Normal</button>
+        <button id="urgU" class="urg-btn" style="border-color:${r.urgent?'#ef4444':'var(--g200)'};background:${r.urgent?'#fee2e2':'#fff'};color:${r.urgent?'#b91c1c':'var(--g600)'}">🔴 Urgent</button>
+      </div></div>
+    </div>
+    <div style="display:flex;gap:8px">${isEd?`<button class="btn btn-red" id="mDR" style="padding:12px;width:52px">🗑️</button>`:''}<button class="btn btn-blue" id="mSR" style="flex:1;padding:12px">${isEd?'Save Changes':'Add Reminder'}</button></div>`;
+  }
+  else if(type==='weddingSettings'){
+    const w=S.wedding;
+    title='⚙️ Wedding Settings';
+    body=`<div class="row2">
+      <div class="fg"><label>Bride</label><input class="fi" id="ws_b" value="${w.bride}" placeholder="Bride's name"></div>
+      <div class="fg"><label>Groom</label><input class="fi" id="ws_g" value="${w.groom}" placeholder="Groom's name"></div>
+    </div>
+    <div class="row2">
+      <div class="fg"><label>Wedding Date</label><input class="fi" id="ws_d" type="date" value="${w.date}"></div>
+      <div class="fg"><label>Budget (₹)</label><input class="fi" id="ws_bgt" type="number" value="${w.budget||''}" placeholder="e.g. 2000000"></div>
+    </div>
+    <button class="btn btn-blue" id="mSWS" style="padding:12px">💾 Save Settings</button>`;
+  }
+  else if(type==='timeline'){
+    title=isEd?'Edit Event':'Add Timeline Event';const t=D||{};
+    let selC=isEd?(t.color||TLC[0]):TLC[0];
+    body=`<div class="fg"><label>Date Label</label><input class="fi" id="tl_d" value="${t.date||''}" placeholder="e.g. Dec 10"></div>
+    <div class="fg"><label>Event Name</label><input class="fi" id="tl_t" value="${t.text||''}" placeholder="e.g. Sangeet Night"></div>
+    <div class="fg"><label>Colour</label><div class="color-pick" id="tlcp">
+      ${TLC.map(c=>`<div class="cp-dot${selC===c?' sel':''}" data-tlc="${c}" style="background:${c}"></div>`).join('')}
+    </div></div>
+    <div style="display:flex;gap:8px">${isEd?`<button class="btn btn-red" id="mDTL" style="padding:12px;width:52px">🗑️</button>`:''}<button class="btn btn-blue" id="mSTL" style="flex:1;padding:12px">${isEd?'Save Changes':'Add Event'}</button></div>`;
+  }
+
+  return`<div class="overlay" id="ov"><div class="sheet">
+    <div class="sh-handle"></div>
+    <div class="sh-head"><div class="sh-title">${title}</div><button class="sh-close" id="mCl">✕</button></div>
+    <div class="sh-body">${body}</div>
+  </div></div>`;
+}
+
+function renderNotif(){
+  return`<div class="np">
+    <div class="np-hdr">
+      <div><div style="font-size:19px;font-weight:800">Notifications</div><div style="opacity:.7;font-size:12px;margin-top:2px">${NOTIFS.filter(n=>n.u).length} unread</div></div>
+      <button id="cnBtn" style="background:rgba(255,255,255,.2);border:none;color:#fff;padding:7px 14px;border-radius:18px;font-size:13px;font-weight:700;cursor:pointer;font-family:var(--font)">Done</button>
+    </div>
+    ${NOTIFS.map(n=>`<div style="display:flex;gap:11px;padding:13px 15px;border-bottom:1px solid var(--g100);background:${n.u?'#f9fafb':'#fff'}">
+      <div style="width:40px;height:40px;border-radius:11px;background:${n.bg};display:flex;align-items:center;justify-content:center;font-size:19px;flex-shrink:0">${n.ic}</div>
+      <div style="flex:1">
+        <div style="display:flex;justify-content:space-between"><div style="font-size:14px;font-weight:700">${n.t}</div>${n.u?'<div style="width:7px;height:7px;border-radius:50%;background:#1d4ed8;margin-top:4px"></div>':''}</div>
+        <div style="font-size:12px;color:#6b7280;margin-top:2px">${n.tx}</div>
+        <div style="font-size:11px;color:var(--g400);margin-top:3px">${n.tm}</div>
+      </div>
+    </div>`).join('')}
+  </div>`;
+}
+
+// ══════════════════════════════════════════════════
+// BIND ALL — single function, handles all screens
+// ══════════════════════════════════════════════════
+function bindAll(){
+  // ─ LOGIN ─
+  if(S.screen==='login'){
+    document.querySelectorAll('[data-lid]').forEach(el=>{
+      el.onclick=()=>{S.loginMid=parseInt(el.dataset.lid);S.loginErr='';R();setTimeout(()=>document.getElementById('pw')?.focus(),40);};
+    });
+    q('pwGo',el=>el.onclick=doLogin);
+    q('pwCancel',el=>el.onclick=()=>{S.loginMid=null;S.loginErr='';R();});
+    q('pw',el=>el.onkeydown=e=>{if(e.key==='Enter')doLogin();});
+    q('goSetup',el=>el.onclick=()=>{S.screen='setup';R();});
+    return;
+  }
+
+  // ─ SETUP ─
+  if(S.screen==='setup'){
+    q('backBtn',el=>el.onclick=()=>{S.showAddMember=false;S.editMemberId=null;S.screen='login';R();});
+    q('goApp',el=>el.onclick=()=>{if(S.members.length===0){alert('Add at least one member first!');return;}S.screen='login';R();});
+    // Save wedding — read values immediately, no re-render in handler
+    q('svWed',el=>el.onclick=()=>{
+      S.wedding={
+        bride:(document.getElementById('su_b').value||'').trim(),
+        groom:(document.getElementById('su_g').value||'').trim(),
+        date:document.getElementById('su_d').value||'',
+        budget:parseFloat(document.getElementById('su_bgt').value)||0
+      };
+      persist();
+      el.textContent='✅ Saved!';el.style.background='#059669';
+      setTimeout(()=>{el.textContent='💾 Save Wedding Details';el.style.background='';},2200);
+    });
+    // Add member button → show inline form
+    q('showAMF',el=>el.onclick=()=>{S.showAddMember=true;S.editMemberId=null;R();setTimeout(()=>document.getElementById('am_n')?.focus(),40);});
+    // Edit/del members
+    document.querySelectorAll('[data-em]').forEach(el=>el.onclick=()=>{S.editMemberId=parseInt(el.dataset.em);S.showAddMember=false;R();setTimeout(()=>document.getElementById('am_n')?.focus(),40);});
+    document.querySelectorAll('[data-dm]').forEach(el=>el.onclick=()=>{
+      if(confirm('Remove this member?')){S.members=S.members.filter(x=>x.id!=el.dataset.dm);persist();R();}
+    });
+    // Add member form
+    q('amCancel',el=>el.onclick=()=>{S.showAddMember=false;S.editMemberId=null;R();});
+    q('amDel',el=>el.onclick=()=>{
+      if(confirm('Remove?')){S.members=S.members.filter(x=>x.id!==S.editMemberId);S.editMemberId=null;persist();R();}
+    });
+    // Colour picker in inline form
+    let amSelC=(S.editMemberId&&S.members.find(x=>x.id===S.editMemberId)?.c)||COLORS[0];
+    document.querySelectorAll('[data-cc]').forEach(el=>{
+      el.onclick=()=>{
+        amSelC=el.dataset.cc;
+        document.querySelectorAll('[data-cc]').forEach(x=>x.classList.toggle('sel',x.dataset.cc===amSelC));
+      };
+    });
+    q('amSave',el=>el.onclick=()=>{
+      const name=(document.getElementById('am_n')?.value||'').trim();
+      const role=(document.getElementById('am_r')?.value||'').trim();
+      const pw=document.getElementById('am_pw')?.value||'';
+      const isEd=!!S.editMemberId;
+      if(!name||!role){el.textContent='⚠️ Fill name & role';el.style.background='#ef4444';setTimeout(()=>{el.textContent=isEd?'Save Changes':'Add Member';el.style.background='';},2000);return;}
+      if(!isEd&&!pw){el.textContent='⚠️ Password required';el.style.background='#ef4444';setTimeout(()=>{el.textContent='Add Member';el.style.background='';},2000);return;}
+      if(isEd){
+        S.members=S.members.map(m=>m.id===S.editMemberId?{...m,name,role,c:amSelC,i:name[0].toUpperCase(),...(pw?{pw}:{})}:m);
+        S.editMemberId=null;
+      }else{
+        S.members.push({id:uid(),name,role,c:amSelC,i:name[0].toUpperCase(),pw});
+        S.showAddMember=false;
+      }
+      persist();R();
+    });
+    q('rstBtn',el=>el.onclick=()=>{if(confirm('Delete ALL data permanently?')){localStorage.removeItem(KEY);location.reload();}});
+    return;
+  }
+
+  // ─ APP ─
+  document.querySelectorAll('[data-tab]').forEach(el=>el.onclick=()=>{S.tab=el.dataset.tab;R();});
+  q('notifBtn',el=>el.onclick=()=>{S.notifOpen=true;R();});
+  q('cnBtn',el=>el.onclick=()=>{S.notifOpen=false;R();});
+  q('swBtn',el=>el.onclick=()=>{persist();S.user=null;S.screen='login';R();});
+  q('editWedBtn',el=>el.onclick=()=>openM('weddingSettings'));
+
+  // quick actions
+  document.querySelectorAll('[data-qa]').forEach(el=>el.onclick=()=>{
+    const a=el.dataset.qa;
+    if(a==='ae')openM('expense');
+    else if(a==='at')openM('task',{member:S.tf||(S.members[0]?.id)});
+    else if(a==='ag')openM('guest');
+    else if(a==='av')openM('video');
+    else if(a==='ar')openM('remember');
+    else if(a==='tb'){S.tab='budget';R();}
+    else if(a==='mg'){S.screen='setup';R();}
+    else if(a==='ws')openM('weddingSettings');
+  });
+
+  // fabs & add btns
+  const fabMap={fabExp:'expense',fabTask:'task',fabGuest:'guest',fabVideo:'video',fabRem:'remember',fabRl:'reelLink'};
+  Object.entries(fabMap).forEach(([id,t])=>q(id,el=>el.onclick=()=>openM(t,t==='task'?{member:S.tf}:{})));
+  q('addExpBtn',el=>el.onclick=()=>openM('expense'));
+  q('addTaskBtn',el=>el.onclick=()=>openM('task',{member:S.tf||(S.members[0]?.id)}));
+  q('addGuestBtn',el=>el.onclick=()=>openM('guest'));
+  q('addVideoBtn',el=>el.onclick=()=>openM('video'));
+  q('addRemBtn',el=>el.onclick=()=>openM('remember'));
+  q('addRlBtn',el=>el.onclick=()=>openM('reelLink'));
+  q('addTlBtn',el=>el.onclick=()=>openM('timeline'));
+  q('addMBtn2',el=>el.onclick=()=>{S.screen='setup';R();});
+
+  // filters
+  document.querySelectorAll('[data-bf]').forEach(el=>el.onclick=()=>{S.bf=el.dataset.bf;R();});
+  document.querySelectorAll('[data-gf]').forEach(el=>el.onclick=()=>{S.gf=el.dataset.gf;R();});
+  document.querySelectorAll('[data-vf]').forEach(el=>el.onclick=()=>{S.vf=el.dataset.vf;R();});
+  document.querySelectorAll('[data-rf]').forEach(el=>el.onclick=()=>{S.rf=el.dataset.rf;R();});
+  document.querySelectorAll('[data-sm]').forEach(el=>el.onclick=()=>{S.tf=parseInt(el.dataset.sm);R();});
+  q('gsearch',el=>{el.oninput=e=>{S.gsearch=e.target.value;R();};el.value=S.gsearch;});
+
+  // CRUD expenses
+  document.querySelectorAll('[data-ee]').forEach(el=>el.onclick=e=>{e.stopPropagation();const x=S.expenses.find(v=>v.id==el.dataset.ee);if(x)openM('expense',{...x});});
+  document.querySelectorAll('[data-de]').forEach(el=>el.onclick=e=>{e.stopPropagation();if(confirm('Delete?')){S.expenses=S.expenses.filter(x=>x.id!=el.dataset.de);persist();R();}});
+  // CRUD tasks
+  document.querySelectorAll('[data-tog]').forEach(el=>el.onclick=()=>{const id=parseInt(el.dataset.tog);S.tasks=S.tasks.map(t=>t.id===id?{...t,done:!t.done}:t);persist();R();});
+  document.querySelectorAll('[data-et]').forEach(el=>el.onclick=e=>{e.stopPropagation();const x=S.tasks.find(v=>v.id==el.dataset.et);if(x)openM('task',{...x});});
+  document.querySelectorAll('[data-dt]').forEach(el=>el.onclick=e=>{e.stopPropagation();if(confirm('Delete?')){S.tasks=S.tasks.filter(x=>x.id!=el.dataset.dt);persist();R();}});
+  // CRUD guests
+  document.querySelectorAll('[data-eg]').forEach(el=>el.onclick=e=>{e.stopPropagation();const x=S.guests.find(v=>v.id==el.dataset.eg);if(x)openM('guest',{...x});});
+  document.querySelectorAll('[data-dg]').forEach(el=>el.onclick=e=>{e.stopPropagation();if(confirm('Delete?')){S.guests=S.guests.filter(x=>x.id!=el.dataset.dg);persist();R();}});
+  // CRUD videos
+  document.querySelectorAll('[data-ev]').forEach(el=>el.onclick=e=>{e.stopPropagation();const x=S.videos.find(v=>v.id==el.dataset.ev);if(x)openM('video',{...x});});
+  document.querySelectorAll('[data-dv]').forEach(el=>el.onclick=e=>{e.stopPropagation();if(confirm('Delete?')){S.videos=S.videos.filter(x=>x.id!=el.dataset.dv);persist();R();}});
+  // CRUD reel links
+  document.querySelectorAll('[data-erl]').forEach(el=>el.onclick=e=>{e.stopPropagation();const x=S.reelLinks.find(v=>v.id==el.dataset.erl);if(x)openM('reelLink',{...x});});
+  document.querySelectorAll('[data-drl]').forEach(el=>el.onclick=e=>{e.stopPropagation();S.reelLinks=S.reelLinks.filter(x=>x.id!=el.dataset.drl);persist();R();});
+  // CRUD remember
+  document.querySelectorAll('[data-er]').forEach(el=>el.onclick=e=>{e.stopPropagation();const x=S.remember.find(v=>v.id==el.dataset.er);if(x)openM('remember',{...x});});
+  document.querySelectorAll('[data-dr]').forEach(el=>el.onclick=e=>{e.stopPropagation();S.remember=S.remember.filter(x=>x.id!=el.dataset.dr);persist();R();});
+  // CRUD timeline
+  document.querySelectorAll('[data-etl]').forEach(el=>el.onclick=e=>{e.stopPropagation();const x=S.timeline.find(v=>v.id==el.dataset.etl);if(x)openM('timeline',{...x});});
+  document.querySelectorAll('[data-dtl]').forEach(el=>el.onclick=e=>{e.stopPropagation();if(S.timeline.length<=1){showToast('Need at least 1 event');return;}if(confirm('Delete?')){S.timeline=S.timeline.filter(x=>x.id!=el.dataset.dtl);persist();R();}});
+
+  // swipe reveal
+  document.querySelectorAll('.sw-wrap').forEach(wrap=>{
+    const inner=wrap.querySelector('.sw-inner');
+    let sx=0,cx=0,sw=false;const max=134;
+    inner.addEventListener('touchstart',e=>{sx=e.touches[0].clientX;sw=true;},{passive:true});
+    inner.addEventListener('touchmove',e=>{if(!sw)return;cx=Math.max(-max,Math.min(0,e.touches[0].clientX-sx));inner.style.transform=`translateX(${cx}px)`;},{passive:true});
+    inner.addEventListener('touchend',()=>{sw=false;inner.style.transform=cx<-50?`translateX(-${max}px)`:'';if(cx>=0)cx=0;});
+  });
+
+  if(S.modal)bindModal();
+}
+
+function doLogin(){
+  const pw=document.getElementById('pw')?.value||'';
+  const m=S.members.find(x=>x.id===S.loginMid);
+  if(m&&m.pw===pw){
+    S.user=m;S.screen='app';S.loginMid=null;S.loginErr='';
+    if(!S.tf&&S.members.length)S.tf=S.members[0].id;
+    persist();showToast('Welcome, '+m.name+'! 🌸');
+  }else{
+    S.loginErr='Wrong password — try again';R();
+    setTimeout(()=>document.getElementById('pw')?.focus(),40);
+  }
+}
+
+// ══════════════════════════════════════════════════
+// BIND MODAL
+// ══════════════════════════════════════════════════
+function bindModal(){
+  const{type,data:D}=S.modal;const isEd=!!(D&&D.id);
+  q('ov',el=>el.onclick=e=>{if(e.target===el)closeM();});
+  q('mCl',el=>el.onclick=closeM);
+
+  // Expense
+  if(type==='expense'){
+    q('mSE',el=>el.onclick=()=>{
+      const name=(document.getElementById('e_n').value||'').trim();
+      const total=parseFloat(document.getElementById('e_t').value)||0;
+      if(!name||!total){showToast('Enter name and amount');return;}
+      const obj={id:isEd?D.id:uid(),name,total,paid:parseFloat(document.getElementById('e_p').value)||0,cat:document.getElementById('e_c').value,method:document.getElementById('e_m').value,status:document.getElementById('e_s').value,date:document.getElementById('e_d').value};
+      if(isEd)S.expenses=S.expenses.map(e=>e.id===D.id?obj:e);else S.expenses.unshift(obj);
+      persist();showToast(isEd?'Updated ✓':'Expense added ✓');closeM();
+    });
+    q('mDE',el=>el.onclick=()=>{if(confirm('Delete?')){S.expenses=S.expenses.filter(e=>e.id!==D.id);persist();showToast('Deleted');closeM();}});
+  }
+  // Task
+  else if(type==='task'){
+    q('mST',el=>el.onclick=()=>{
+      const text=(document.getElementById('t_t').value||'').trim();
+      if(!text){showToast('Enter task description');return;}
+      const obj={id:isEd?D.id:uid(),text,member:parseInt(document.getElementById('t_m').value)||S.members[0]?.id,priority:document.getElementById('t_p').value,due:(document.getElementById('t_d').value||'').trim(),done:isEd?D.done:false};
+      if(isEd)S.tasks=S.tasks.map(t=>t.id===D.id?obj:t);else S.tasks.push(obj);
+      persist();showToast(isEd?'Updated ✓':'Task added ✓');closeM();
+    });
+    q('mDT',el=>el.onclick=()=>{if(confirm('Delete?')){S.tasks=S.tasks.filter(t=>t.id!==D.id);persist();showToast('Deleted');closeM();}});
+  }
+  // Guest
+  else if(type==='guest'){
+    q('mSG',el=>el.onclick=()=>{
+      const name=(document.getElementById('g_n').value||'').trim();
+      if(!name){showToast('Enter guest name');return;}
+      const obj={id:isEd?D.id:uid(),name,rel:(document.getElementById('g_r').value||'').trim(),rsvp:document.getElementById('g_rv').value,plus:parseInt(document.getElementById('g_pl').value)||0,meal:document.getElementById('g_m').value,side:document.getElementById('g_s').value,gift:document.getElementById('g_g').value,phone:(document.getElementById('g_ph').value||'').trim()};
+      if(isEd)S.guests=S.guests.map(g=>g.id===D.id?obj:g);else S.guests.push(obj);
+      persist();showToast(isEd?'Updated ✓':'Guest added ✓');closeM();
+    });
+    q('mDG',el=>el.onclick=()=>{if(confirm('Delete?')){S.guests=S.guests.filter(g=>g.id!==D.id);persist();showToast('Deleted');closeM();}});
+  }
+  // Video
+  else if(type==='video'){
+    q('mSV',el=>el.onclick=()=>{
+      const title=(document.getElementById('v_t').value||'').trim();
+      if(!title){showToast('Enter title');return;}
+      const obj={id:isEd?D.id:uid(),title,type:document.getElementById('v_ty').value,duration:(document.getElementById('v_d').value||'').trim(),status:document.getElementById('v_s').value,assigned:parseInt(document.getElementById('v_a').value)||null,progress:parseInt(document.getElementById('v_pr').value)||0};
+      if(isEd)S.videos=S.videos.map(v=>v.id===D.id?obj:v);else S.videos.push(obj);
+      persist();showToast(isEd?'Updated ✓':'Video added ✓');closeM();
+    });
+    q('mDV',el=>el.onclick=()=>{if(confirm('Delete?')){S.videos=S.videos.filter(v=>v.id!==D.id);persist();showToast('Deleted');closeM();}});
+  }
+  // Reel link
+  else if(type==='reelLink'){
+    q('mSRL',el=>el.onclick=()=>{
+      const url=(document.getElementById('rl_u').value||'').trim();
+      if(!url){showToast('Enter a URL');return;}
+      const obj={id:isEd?D.id:uid(),url,title:(document.getElementById('rl_t').value||'').trim(),tag:document.getElementById('rl_tg').value,note:(document.getElementById('rl_n').value||'').trim()};
+      if(isEd)S.reelLinks=S.reelLinks.map(r=>r.id===D.id?obj:r);else S.reelLinks.push(obj);
+      persist();showToast(isEd?'Updated ✓':'Link saved ✓');closeM();
+    });
+    q('mDRL',el=>el.onclick=()=>{S.reelLinks=S.reelLinks.filter(r=>r.id!==D.id);persist();showToast('Deleted');closeM();});
+  }
+  // Remember
+  else if(type==='remember'){
+    let urg=(D&&D.urgent)||false;
+    const setUrg=v=>{urg=v;const n=document.getElementById('urgN'),u=document.getElementById('urgU');if(n&&u){n.style.borderColor=!v?'#059669':'var(--g200)';n.style.background=!v?'#dcfce7':'#fff';n.style.color=!v?'#15803d':'var(--g600)';u.style.borderColor=v?'#ef4444':'var(--g200)';u.style.background=v?'#fee2e2':'#fff';u.style.color=v?'#b91c1c':'var(--g600)';}};
+    q('urgN',el=>el.onclick=()=>setUrg(false));
+    q('urgU',el=>el.onclick=()=>setUrg(true));
+    q('mSR',el=>el.onclick=()=>{
+      const text=(document.getElementById('r_t').value||'').trim();
+      if(!text){showToast('Enter reminder text');return;}
+      const obj={id:isEd?D.id:uid(),text,cat:document.getElementById('r_c').value,urgent:urg};
+      if(isEd)S.remember=S.remember.map(r=>r.id===D.id?obj:r);else S.remember.push(obj);
+      persist();showToast(isEd?'Updated ✓':'Reminder added ✓');closeM();
+    });
+    q('mDR',el=>el.onclick=()=>{S.remember=S.remember.filter(r=>r.id!==D.id);persist();showToast('Deleted');closeM();});
+  }
+  // Wedding settings
+  else if(type==='weddingSettings'){
+    q('mSWS',el=>el.onclick=()=>{
+      S.wedding={bride:(document.getElementById('ws_b').value||'').trim(),groom:(document.getElementById('ws_g').value||'').trim(),date:document.getElementById('ws_d').value||'',budget:parseFloat(document.getElementById('ws_bgt').value)||0};
+      persist();showToast('Settings saved ✓');closeM();
+    });
+  }
+  // Timeline
+  else if(type==='timeline'){
+    let tlC=isEd?(D.color||TLC[0]):TLC[0];
+    document.querySelectorAll('[data-tlc]').forEach(el=>el.onclick=()=>{tlC=el.dataset.tlc;document.querySelectorAll('[data-tlc]').forEach(x=>x.classList.toggle('sel',x.dataset.tlc===tlC));});
+    q('mSTL',el=>el.onclick=()=>{
+      const date=(document.getElementById('tl_d').value||'').trim();
+      const text=(document.getElementById('tl_t').value||'').trim();
+      if(!date||!text){showToast('Fill both fields');return;}
+      const obj={id:isEd?D.id:uid(),date,text,color:tlC};
+      if(isEd)S.timeline=S.timeline.map(t=>t.id===D.id?obj:t);else S.timeline.push(obj);
+      persist();showToast(isEd?'Updated ✓':'Event added ✓');closeM();
+    });
+    q('mDTL',el=>el.onclick=()=>{if(S.timeline.length<=1){showToast('Need at least 1 event');return;}if(confirm('Delete?')){S.timeline=S.timeline.filter(t=>t.id!==D.id);persist();showToast('Deleted');closeM();}});
+  }
+}
+
+// helper: querySelector with null-safe callback
+function q(id,fn){const el=document.getElementById(id);if(el)fn(el);}
+
+// ══════════════════════════════════════════════════
+// INIT
+// ══════════════════════════════════════════════════
+hydrate();
+R();
+</script>
+</body>
+</html>
